@@ -1,15 +1,37 @@
 {
   "schema": "og-plugin-index/1",
   "channel": "public",
-  "generated": "2026-11-29T12:56:26.834437Z",
+  "generated": "2026-12-04T07:47:18.27611Z",
   "plugins": [
     {
       "id": "overlord/aider",
       "name": "Overlord God for Aider",
       "publisher": "overlord",
       "description": "First-party Aider package. Aider (aider-chat 0.86.2 checked) has no MCP client, no hook, no plugin or skill system, so the built-in installer has nothing to write for it and this package declares no MCP, hook, skill or rules block. It carries the one thing Aider can take: a small conventions file placed in `~/.aider/overlord-god/CONVENTIONS.md`, to be loaded read-only through the `read:` key of `~/.aider.conf.yml` (or `aider --read \u003cfile\u003e`). The package never writes `~/.aider.conf.yml` (it is the user's file, and a `files` placement would replace it): the managed `read` entry, the commit attribution keys and the optional usage log are Requests in the README for the core driver. The core's aider adapter (internal/pluginkit/harness_aider.go) also writes the rendered OG menu (`OG-MENU.md`, `menu/\u003csubmenu\u003e.cmds` for `/load`) and projected skill rules, commands and scripts under the same folder, when aider is selected and present.",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "3c066e9642cfcc935268e367c3555c2f8240f2a6bcba09dde1cd942fcb35c6c0",
+          "size": 30964,
+          "targets": [
+            "aider"
+          ],
+          "permissions": {
+            "files": [
+              "~/.aider/overlord-god/**"
+            ]
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:46:48.73333Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/aider/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "1DBKy2e7odFLmcRrRtWqdvb0z6ytTvKsjPmvX/Ck6xNVgvWIsWXmHABR4R7MWa4odCrtmPEePQR/7NXcrSx2Cw=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "db05f1463bd61d3851971c571787407dbc3dd2b91ddbd35cba7d82e75951e525",
@@ -83,8 +105,30 @@
       "name": "Overlord God for Amp",
       "publisher": "overlord",
       "description": "First-party Amp package (ampcode.com CLI and editor clients that run plugins). One single-file TypeScript plugin, placed in the system plugins folder of the Amp config home, bridges session.start, agent.start, tool.call, tool.result and agent.end to `overlord-god hook rt amp --phase ...`: the routed card (a hidden agent.start message), the shell and file gate (reject-and-continue, or a question only a person can answer), the saver rewrite of plain-text tool output, the stop nudge (one continue per turn) and the per-message usage of each turn. The base skill, the MCP floor (settings key `amp.mcpServers`) and the rules block are written by the built-in installer (`plugins install --harness amp`), so this package declares none of them (a second copy would double the skill and the AGENTS.md block).",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "97975de30a6762f81fedc4bd2aeec3734cc0633862db44e96db05894ba8016c5",
+          "size": 44770,
+          "targets": [
+            "amp"
+          ],
+          "permissions": {
+            "files": [
+              "{config_dir}/plugins/overlord-god.ts"
+            ]
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:46:49.344373Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/amp/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "L3k836FoJ2WSri6kRqUuvrblpICMBNSxAptBoPOVXYaxveBpQecmNiSkg2+L6s+uNY9+ZyE64VtXYvydjfL1AQ=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "a22392086a0392f14d6642d373a4bb2797a6397a684b00851b75a2e60f51342d",
@@ -158,8 +202,30 @@
       "name": "Overlord God for Ante",
       "publisher": "overlord",
       "description": "First-party Ante package (Antigma Labs' single-binary `ante` agent, macOS and Linux only). Ante keeps MCP servers in the `mcp_servers` map of ~/.ante/settings.json in the plain command/args/env shape and reads ~/.agents/skills; it documents no global rules file and no hook surface. The package asks the built-in installer for the floor of the `ante` harness row (MCP only) and declares no file of its own; until the registry carries a row with no rules file (README, Requests) the floor step is skipped with a note and nothing is written.",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "d336ab986f3900989377773e0e19381d752704c235fe8474445d0e0ba72e0611",
+          "size": 11146,
+          "targets": [
+            "ante"
+          ],
+          "permissions": {
+            "harness_floor": [
+              "ante"
+            ]
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:46:50.041668Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/ante/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "Z+mrfJWM+Eb6RASz/8T8FMNJQcRQg/C/l+aiyMmJZL6K1ErL9p4lOQp3suBzMmgPffBpYKggN3wUxSedWJsdCg=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "d6503d473f8c880e827d97228a360edb513d691e2d37d6a431a6c0f9ce59ea7e",
@@ -233,8 +299,34 @@
       "name": "Overlord God for Augment",
       "publisher": "overlord",
       "description": "First-party Augment package (Auggie CLI 1.x; the Augment VS Code and IntelliJ extensions read the same ~/.augment/settings.json and ~/.augment/commands and ~/.augment/agents folders, not checked here). It places the /og slash command and the four role subagents (explorer, planner, executioner, implementer) into ~/.augment. The hooks (PreToolUse gate, PostToolUse, Stop, SessionStart, SessionEnd, PromptSubmit), the MCP floor (settings key mcpServers), the always-applied rules file (~/.augment/rules/overlord-god.md) and the base skill are written by the built-in installer (`plugins install --harness augment`, needs the registry row of the README Requests), so this package declares none of them: a second copy would run every hook twice and double the skill and the rules.",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "56c2bd99d80d79153d57b6226aeaf4f105996388a4c76af30c93d81019e4c110",
+          "size": 33668,
+          "targets": [
+            "augment"
+          ],
+          "permissions": {
+            "files": [
+              "{config_dir}/commands/og.md",
+              "{config_dir}/agents/explorer.md",
+              "{config_dir}/agents/planner.md",
+              "{config_dir}/agents/executioner.md",
+              "{config_dir}/agents/implementer.md"
+            ]
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:46:50.60519Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/augment/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "5BU4zZIqzw4huMMrmbNHGRYq4QPIVEPSqIPKQysoyLX5Q2dT/w4f11itOV4YEk02UVtqHnrzl7lebupNQq+fCg=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "b644e0222896365766a03285bc6e9eb3038637392ac1f10d1fccdfded6bf4bd0",
@@ -314,8 +406,30 @@
       "name": "Overlord God for Autohand Code",
       "publisher": "overlord",
       "description": "First-party Autohand Code package (the `autohand` CLI of autohandai/code-cli). Autohand keeps MCP servers as an array `mcp.servers` of named entries and hooks as a `hooks` key in ~/.autohand/config.json, a file that may equally be config.toml, config.yaml or config.yml and whose home AUTOHAND_HOME moves. The package asks the built-in installer for the floor of the `autohand` harness row and declares no file of its own; until the registry carries the row and a JSON list MCP schema (README, Requests) the floor step is skipped with a note and nothing is written.",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "e0376bab1b1e03125a0b8996d9c5d1640754041cef74cc61db8dc42dc4b5e40c",
+          "size": 11303,
+          "targets": [
+            "autohand"
+          ],
+          "permissions": {
+            "harness_floor": [
+              "autohand"
+            ]
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:46:51.209978Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/autohand/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "x7MJ96Cd/ntLIn93rRPR0kBf21afRO4ADRAyASiI4MlJVKiP0dchvYIIEFCkVw61ULPBLqjVcexHOoa1rC8xCw=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "074312ace8cda1125eebccc6a8db6331ebdff6961497db537a653af2d8aae9c1",
@@ -389,8 +503,30 @@
       "name": "Overlord God for ChatGPT",
       "publisher": "overlord",
       "description": "First-party ChatGPT package (the ChatGPT desktop app and chatgpt.com). ChatGPT reaches Overlord God only as a remote custom MCP server that the person adds at chatgpt.com/plugins: the connector lives in the OpenAI account, so the package has no file, hook, rules fragment, skill or MCP row to place on this computer, and writes nothing. The one contribution it declares is the floor of the `chatgpt` harness, which is a no-op by design: the registry holds `chatgpt` only as a detect-only row, so the floor step is skipped with a note and nothing is written (a package needs at least one contribution; there is no docs-only kind). The README is the product: the connector route (exact URL, OAuth, scope), what the hub must serve before ChatGPT can connect (it does not today), the GUI check, what cannot be gated, and the requests for the registry and the hub.",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "7376d91ff1da4fd86adfb82561c99eba4d2c3a56c9c0d4e5bacd93924db12986",
+          "size": 24375,
+          "targets": [
+            "chatgpt"
+          ],
+          "permissions": {
+            "harness_floor": [
+              "chatgpt"
+            ]
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:46:51.768176Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/chatgpt/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "dMB1Bwc55S9SqSr017Sb3EPNFsEpfu2VDjvgCA0YCG0f+SKc9GQeY1jjwYUmt+JHmpdYkKvQayyeJiTq/mCBCQ=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "e9c26228b99e22e801e8c12f658cc722dc83c19c34782feef265ba4c018fd1cf",
@@ -464,8 +600,30 @@
       "name": "Overlord God for Claude Code",
       "publisher": "overlord",
       "description": "First-party Claude Code package. native/claude-code is the Overlord God Claude Code plugin (the same tree `plugins install --harness claude-code` installs: hooks, the base skill, the /og and /god-plan commands and four role agents) behind its own local marketplace overlord-god-store. The core's claude-plugin driver runs `claude plugin marketplace add` and `claude plugin install overlord-god@overlord-god-store`. It is an alternative to the built-in install for a machine without one: where the built-in plugin (overlord-god@overlord-god) is installed the store refuses it, so every hook runs once. The UI mod overlord-god-ui is not part of this package (README).",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "e09ccf7234f7e4a5db136a95cde71602d97ec41d07205717b37693506863211a",
+          "size": 61869,
+          "targets": [
+            "claude-code"
+          ],
+          "permissions": {
+            "native_plugins": [
+              "claude-code"
+            ]
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:46:52.43659Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/claude-code/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "jNExrIDj7oM1HNbQYJoLhVfpKRWHa0queAN4uvlJsrTwo5ic82h3xI6qI1A8ClS+QkwwCFsd3kH7t5POb66yCg=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "4791652b2e2d411e9494e15b0d8473f3244b7578dfa147b8ebfea80e8e531ab2",
@@ -539,8 +697,30 @@
       "name": "Overlord God for Claude Desktop",
       "publisher": "overlord",
       "description": "MCP bundle (MCPB) that connects Claude Desktop to the local Overlord God hub: the app starts server/launcher.js, which runs `overlord-god-stdio --harness claude-desktop` (loopback hub; the stdio binary reads the daemon key, the bundle holds no key and no setting). Claude Desktop has no rules file, so the workflow rides in the hub's MCP instructions, prompts and the card in the god_plan result. `overlord-god plugins install` also stages a Claude plugin folder (OG menu as slash commands, skill commands/agents/hooks) under the OG dir for Customize \u003e Plugins \u003e Upload plugin. Installing either is a manual step in the app: open the .mcpb or upload the folder, and confirm.",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "f8241ea0f4e20508d1a7613e4fd6fd32c91965984a8e5f782d1927227f22b621",
+          "size": 23984,
+          "targets": [
+            "claude-desktop"
+          ],
+          "permissions": {
+            "extensions": [
+              "claude-desktop"
+            ]
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:46:53.063676Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/claude-desktop/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "FdEdiBrb3i220usg3rYsrHQ8gWJ0tewkP8JX/RiNe94ywYSpu7MXVT3OVE6Aeo+oRhkv+drVIo/6vNc0bYdzBA=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "d3021e9b04e4af15dbff1a2cfce88ad0b76ceab9be4e93441e0322bddae87cee",
@@ -614,8 +794,30 @@
       "name": "Overlord God for Claude (claude.ai)",
       "publisher": "overlord",
       "description": "First-party package for claude.ai, the Claude desktop and mobile apps and Cowork. Claude reaches Overlord God as a remote MCP connector that the person (or a Team or Enterprise Owner) adds in the Claude account, so nothing is written on this computer. The README is the product: the connector route, sign-in (CIMD by default, DCR as the fallback), what the hub serves to a claudeweb grant (the god_* tools, god_skill, the og-* prompts and the skills index), the GUI check and the risks. claude-plugin/overlord-god-web is a Claude plugin (the introducer skill and the connector entry) to zip and upload at Customize \u003e Plugins. The one contribution is the floor of the claudeweb label, a no-op by design: no registry row exists for it.",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "23a3811081542919b08b52f04d0d045f9c9b583808c8a11a1c02dc8634ee9da7",
+          "size": 11415,
+          "targets": [
+            "claudeweb"
+          ],
+          "permissions": {
+            "harness_floor": [
+              "claudeweb"
+            ]
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:46:53.675875Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/claude-web/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "qNcxpb2EsWtPlNjUEQCcRs4XdU1bqUBmzVl+TwXTFbZtWjVuCLvtZ42SjQcb0XjR75BFIeAm0a3qtj/0A5ekBA=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "c06a3cbd663da31099648291860f6a0c7c8e018d74aea131d15a3b9baa07edb5",
@@ -667,8 +869,33 @@
       "name": "Overlord God for Cline",
       "publisher": "overlord",
       "description": "Cline SDK plugin (TypeScript, loaded in a worker thread by the Cline CLI, hub, desktop app and Kanban; cline 3.0.74). Bridges beforeRun, beforeTool, afterTool and afterRun to `overlord-god hook rt cline --phase ...`: the routed card, the write and shell gate, the saver rewrite of tool output, and the run usage. It also registers the OG menu as the slash commands /og and /og-\u003csubmenu\u003e and one tool per menu entry (the installer renders the menu next to the plugin as overlord-god.menu.json) and adds the one-line OG status to the first run. Placed in the auto-discovered global plugins folder of the Cline config home. The usage parser reads Cline's own session database. The VS Code and JetBrains extensions do not run SDK plugins.",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "81071cb5644f23f586718e415c1f162da0553473ee06d3ea3274467987647e75",
+          "size": 69655,
+          "targets": [
+            "cline"
+          ],
+          "permissions": {
+            "files": [
+              "{config_dir}/plugins/overlord-god.ts"
+            ],
+            "usage": [
+              "{config_dir}/data/db/sessions.db"
+            ]
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:46:54.294596Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/cline/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "R7RHdPv98LQum0ytV187khb+/ulzO3KjFttCR2vJRg0f+mqIXey6tMwJX8XZlHGZPrqZPMd2up5oHk5sbMtVDQ=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "13c9fdf80c08564a449915f80721ffb89938f65f5a74ebba4d5ed542439dfb95",
@@ -751,8 +978,30 @@
       "name": "Overlord God for CodeBuddy Code",
       "publisher": "overlord",
       "description": "First-party CodeBuddy Code package (Tencent CodeBuddy CLI `codebuddy`/`cbc`; the CodeBuddy IDE and WorkBuddy are other products and are not covered). CodeBuddy has Claude-shaped hooks in ~/.codebuddy/settings.json, MCP servers in ~/.codebuddy/.mcp.json and a user memory file ~/.codebuddy/CODEBUDDY.md, so the package asks the built-in Go installer for the floor of the `codebuddy` harness row (MCP floor, the hook entries `overlord-god hook rt codebuddy`, the managed rules block, the base skill) and declares no file of its own: a second copy would double the entries. Until the registry carries the `codebuddy` row (README, Requests) the floor step is skipped with a note and nothing is written.",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "043219883632b994c766c4c8c5d829485c5f3ba3fc1ef18c3613c4a8a6788617",
+          "size": 28114,
+          "targets": [
+            "codebuddy"
+          ],
+          "permissions": {
+            "harness_floor": [
+              "codebuddy"
+            ]
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:46:54.923036Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/codebuddy/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "6ANbQomSYTJAklwXzXEbmVxJLthGFgeqO+cp6znT0sCs0YTGAFJTfBt+rwtYj0M0tvglj+iVUEvLkH81rggDCA=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "9fbffdd691581c91e3d093af37bdbc1282b51dc63987577a28d24ec9336027de",
@@ -826,8 +1075,26 @@
       "name": "Overlord God for Codex",
       "publisher": "overlord",
       "description": "First-party Codex package. Today it carries the Codex-native plugin tree (native/codex: MCP floor, ten lifecycle hooks, base skill) behind a local marketplace (.agents/plugins/marketplace.json) and the redacted rollout fixture of the usage source. The og-plugin/1 contribution below is the base skill only; the native tree is installed by `codex plugin marketplace add` until core ships contributes.native_plugin (BRIEF-00 C2).",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "f6fa225949ce4f02188e262ce731ac900dc4b03aa1b4bc86e121d8055faa8ecf",
+          "size": 32503,
+          "targets": [
+            "codex"
+          ],
+          "permissions": {},
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:46:55.522961Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/codex/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "qDe5iNGJPZhsQTOcanKU3otkaQv8eqsb2Y64ncCtfRJY5PW287nsq/Ydrp2qZmdbi8ta9txbujriRxiBWZuiCw=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "4f88e8dc5c1bcf3476d6c7a59adfdce070ace4d3e7689d605e9a791232b2d977",
@@ -888,8 +1155,30 @@
       "name": "Overlord God for Command Code",
       "publisher": "overlord",
       "description": "First-party Command Code package (CLI `command-code`, docs name the binary `cmd`; the Command Code desktop app bundles the same runtime and shares ~/.commandcode). Command Code has Claude-shaped hooks for four events in ~/.commandcode/settings.json, MCP servers in ~/.commandcode/mcp.json and a user memory file ~/.commandcode/AGENTS.md, so the package asks the built-in Go installer for the floor of the `command-code` harness row (MCP floor, hook entries `overlord-god hook rt command-code`, the managed rules block, the base skill) and declares no file of its own. Until the registry carries the row (README, Requests) the floor step is skipped with a note.",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "070359f8a2c118be95aa3c1e01ee3c8ff73f30daab2c014664f57d66b7ce5033",
+          "size": 25764,
+          "targets": [
+            "command-code"
+          ],
+          "permissions": {
+            "harness_floor": [
+              "command-code"
+            ]
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:46:56.207588Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/command-code/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "/pKZHPuvIZgdkNDouZy8qqxu0nUcFhMTsmiasdj96cfefNy1bqZz54QzEInRbZ9x7ZqdRaQQ8/oG2sFgfg/YAg=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "ec754dfa68a1c6691790a67466d2387cf6e523ab7282c7f0ae0eefbdabb8474c",
@@ -963,8 +1252,36 @@
       "name": "Overlord God for Continue",
       "publisher": "overlord",
       "description": "First-party Continue package (cn CLI 1.5.47 and the Continue IDE extensions, which share ~/.continue). The floor goes through the built-in installer: the MCP servers in the mcpServers list of an existing ~/.continue/config.yaml, the floor contract in the rule file ~/.continue/rules/overlord-god.md and the base skill in ~/.continue/skills. cn 1.5.47 loads Claude-shaped hooks but never fires them, so no hook entry is written. This package adds the /og slash prompt for the IDE extensions (~/.continue/prompts/og.md). Nothing here creates config.yaml: cn switches from the hub assistant to the local file as soon as it exists.",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "da0149eb153e3910f8c1c6792427b224ec67b464d1f715dc6df7b9640bb038ab",
+          "size": 35233,
+          "targets": [
+            "continue"
+          ],
+          "permissions": {
+            "files": [
+              "{config_dir}/prompts/og.md"
+            ],
+            "harness_floor": [
+              "continue"
+            ],
+            "usage": [
+              "{config_dir}/sessions/**"
+            ]
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:46:56.76368Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/continue/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "iXJcIzkIsPE3euL/JxUccM0SqVPvVvHGrGu2k0rJmdLFPWFPRihGGHil4Ey7yoouZggDua3X2b1GtRGyZJpOBg=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "23375604541bc655cb96eecd701413eee37c12bb3daf826f07f7d1c9edf345ec",
@@ -1056,8 +1373,30 @@
       "name": "Overlord God for GitHub Copilot",
       "publisher": "overlord",
       "description": "First-party GitHub Copilot package: one Agent Plugins 1.0 tree (native/copilot) for Copilot CLI, the Copilot app and VS Code agent sessions, which share one harness and one hook format. It carries ten lifecycle hooks (each runs `overlord-god hook rt copilot --phase \u003cp\u003e` and never fails the host), the MCP floor, the base skill, the four role agents (explorer, planner, executioner, implementer) and the /og command, behind a local marketplace (native/.github/plugin/marketplace.json) because direct installs are deprecated. The Copilot CLI loads a path-sourced plugin live from its folder; whether VS Code lists such a plugin is unverified (README). The rules fragment goes into ~/.copilot/copilot-instructions.md. The usage chain (session-state events, session-store.db) is built into the ledger, so no usage parser is declared here (usage/ holds the redacted fixture).",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "ad2e52f8978db83c199f32463d32a252e314e0c9d8bd956c727b04f93a0a3877",
+          "size": 84294,
+          "targets": [
+            "copilot"
+          ],
+          "permissions": {
+            "native_plugins": [
+              "copilot"
+            ]
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:46:57.42652Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/copilot/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "PmsTHGs10Z4PHCvFcp/jD4KEsCQ2E7dxGT/KC31sLl5lPC09jAwsiLBe2ys680rWV/jtUlMJ2lis9L/W3xCFDw=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "205df138096270eddf7c84e1b46cfc853e5be9869a7f60c0185cfc4fe2da53b0",
@@ -1131,8 +1470,30 @@
       "name": "Overlord God for Crush",
       "publisher": "overlord",
       "description": "First-party Crush package (Charm's `crush` terminal agent). Crush is configured by a bash `crushrc` (MCP servers through `mcp add`, Claude-compatible lifecycle hooks through `hook add`, rules in ~/.config/crush/CRUSH.md), a format the generic JSON/TOML/YAML installer cannot write. The package asks the built-in installer for the floor of the `crush` harness row and declares no file of its own; until the registry carries a `crush` row with a crushrc writer (README, Requests) the floor step is skipped with a note and nothing is written. The README holds the exact managed crushrc block, proved against crush 0.101.0 in a scratch HOME.",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "f408933b4154a5e779ca6fba9db2b00dd56ec0247c7c7603a00541fe7e186a9b",
+          "size": 17201,
+          "targets": [
+            "crush"
+          ],
+          "permissions": {
+            "harness_floor": [
+              "crush"
+            ]
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:46:58.372625Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/crush/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "4Y1j9CQoQF8ZyYYvQ3FEvj5a5qjZdlPaQ/Q0oObryV5koP7GgdC3J/z6oyQgjkIlXxlDfUDGku8CP88fGYFaBg=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "b1b3059d2cb53440bf99e09861186a895c0fac503160e481f64c3569dcc50cba",
@@ -1206,8 +1567,30 @@
       "name": "Overlord God for Cursor",
       "publisher": "overlord",
       "description": "First-party Cursor package for the Cursor IDE agent, the Agents window and the cursor-agent CLI, which load the same Cursor plugin. native/cursor is one Cursor plugin (.cursor-plugin/plugin.json): fourteen hooks (each runs `overlord-god hook cursor ...` through hooks/og-cursor on macOS and Linux and hooks/og-cursor.ps1 on Windows, and never fails the host), the base skill, the Overlord God rule and the caveman rule, the /og command and three role subagents. The core's cursor-plugin driver copies it to ~/.cursor/plugins/local/overlord-god; the Cursor extension registers the same folder from the store instead when no copy is there. The skill and the rules live inside the tree only (a package-level contribution would deliver them a second time). No usage source: Cursor keeps no local token counts (README).",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "d79f8246fdfd8deb0915476c6f31b8014e7b12918ad7258d3b1302a6d476833d",
+          "size": 93223,
+          "targets": [
+            "cursor"
+          ],
+          "permissions": {
+            "native_plugins": [
+              "cursor"
+            ]
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:46:59.012371Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/cursor/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "GFadLEu1uU+4cdU+lWy5r/X4Vr4Op0V7aDF8MfVJHoOyVYVQZuMICP/mKUm8aRAeZM5d09x22EZZBAjmjvjnCw=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "c82ad22aa3c02bc88165dd8ff712c630025cb1367f690a1eecf49347fe25ea4f",
@@ -1281,8 +1664,30 @@
       "name": "Overlord God for Devin",
       "publisher": "overlord",
       "description": "First-party Devin package for the Devin CLI and the Devin Desktop local agent (Devin Local), which share one harness, one config home (~/.config/devin, %APPDATA%\\devin on Windows) and one hook format. The floor install writes the Claude-shaped hooks (PreToolUse gate, SessionStart and UserPromptSubmit card, PostToolUse, Stop, PostCompaction, SessionEnd) into the user config, the MCP floor into mcp_config.json and the rules block into AGENTS.md; the package adds the base skill and a small rules fragment. native/devin is the same content as a .devin-plugin tree for a person who prefers `devin plugins install --local` (needs a Devin login, hooks of a plugin are best effort, so it carries none); it is not installed by this manifest. No usage parser: Devin keeps no token counts in its local session database that OG could verify (README).",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "754e23b951976211b9503794ed49f74dbc1690d4a7249eaf95d1773f03c13965",
+          "size": 95533,
+          "targets": [
+            "devin"
+          ],
+          "permissions": {
+            "harness_floor": [
+              "devin"
+            ]
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:46:59.738879Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/devin/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "pKFvxhc+5SHdmnRIwFr7hfrXzR4+mzv9EJ7aY6nRjUAingIpL9HMacqPo/bcoTpaRsTJ5mN+J06uzWW33Y7GAA=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "61bb91705c8849b8ec57460e436444408925aac4e91487e7da044e0213746ad3",
@@ -1356,8 +1761,33 @@
       "name": "Overlord God for Factory Droid",
       "publisher": "overlord",
       "description": "First-party Factory Droid package: one native Droid plugin tree (native/droid, .factory-plugin) for the Droid CLI and droid exec (the Factory App shares ~/.factory; not checked). It carries eight lifecycle hooks (each runs `overlord-god hook rt droid --phase \u003cp\u003e` and never fails the host), the MCP floor, the base skill, the four role droids (explorer, planner, executioner, implementer) and the /og command, behind a local marketplace (native/.factory-plugin/marketplace.json). Droid copies a marketplace plugin into its own cache, so an update is a fresh install. The rules fragment goes into ~/.factory/AGENTS.md. The usage parser reads the session settings files Droid writes next to each transcript.",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "16565520276753ed76b00655ac753ee6bf2bb8d22c1e7b7b4b4a91bb9d000cea",
+          "size": 94939,
+          "targets": [
+            "droid"
+          ],
+          "permissions": {
+            "native_plugins": [
+              "droid"
+            ],
+            "usage": [
+              "{config_dir}/sessions/**"
+            ]
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:47:00.485825Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/droid/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "T7Gf043wkO/LujZ+kd1WnGArQdnK5ceoNwm/txOAwOdvMbnF5Gu34mQ/9xubao82qXH/f6FRhTE1DHdS3jGRBQ=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "409648e8390a2b7cf2ed2208f74f9dadebf8b018ca87726e0cb58d436e9a1f68",
@@ -1440,8 +1870,26 @@
       "name": "Overlord God for DeepSeek Harness",
       "publisher": "overlord",
       "description": "First-party DSH package, C3 packaging record. The deployable unit is the dsh bundle package @overlord-god/dsh-bundle, generated into plugins/dsh (single source plugins/src/dsh) and installed by `overlord-god plugins install --harness dsh`: it copies the bundle to ~/.dsh/plugins/overlord-god, links it at \u003cprofile\u003e/node_modules/@overlord-god/dsh-bundle (a junction on Windows when symlinks are not allowed) and selects it in the profile. og-plugin/1 has no contribution that places a linked node package into a dsh profile, so this manifest contributes only one optional guard (ask before a forced push; dsh PreToolUse honours deny and ask) and carries the redacted hook fixtures and tests of the dsh event bridge. A contributes.native_plugin for dsh is requested from BRIEF-00 (C2).",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "e049bdbea4672a719f36068675fb61e738cff5c51746f36687ca3ac8277ef76e",
+          "size": 9616,
+          "targets": [
+            "dsh"
+          ],
+          "permissions": {},
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:47:01.251135Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/dsh/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "d3X3EHhMWOWiQXilHYm/J0XwLn3hhL+8x1wV7tFTHMwLzr1pQLUtSClcRa5wHcLmAlPmJFjxZ7PBZCyhVgA+Cw=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "6d9b72045556c35c0b245080726e18d48809dc1eb38c66167f82d1dd5d614b59",
@@ -1503,8 +1951,30 @@
       "name": "Overlord God for Gemini CLI",
       "publisher": "overlord",
       "description": "First-party Gemini CLI package. Installs one native Gemini extension (native/gemini, `gemini extensions link`) that carries the MCP floor, the hook runtime (SessionStart, BeforeAgent, BeforeTool, AfterTool, AfterAgent and SessionEnd through `overlord-god hook rt gemini --phase \u003cp\u003e`), the floor contract (OVERLORD.md), the base skill and the /og command. One load route: the settings.json route of `plugins install --harness gemini` is refused while it is installed.",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "358de4fcf934527c27eb9744ebb418e6cc31695a2701150d0df279211364aaa2",
+          "size": 67753,
+          "targets": [
+            "gemini"
+          ],
+          "permissions": {
+            "native_plugins": [
+              "gemini"
+            ]
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:47:01.870146Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/gemini-cli/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "4R9KTHP1SGKEb6JJdNg/SJOJ5qgkieZ2Y+PiatQD9BRtM8iwNSWiOp/VSb7c566vwfIQ1J6GmqFbDUo5Ro4ZBA=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "8867b2cc608d2d0149e72881b09cf32632eca07e4c346cd7dc5e2883349d1c85",
@@ -1578,8 +2048,30 @@
       "name": "Overlord God for Gemini Code Assist",
       "publisher": "overlord",
       "description": "Package for Gemini Code Assist agent mode (VS Code and JetBrains extensions). VS Code agent mode runs a bundled Gemini CLI engine on the same ~/.gemini files, so the MCP floor, the floor contract and the skill come from the built-in installer and the overlord/gemini-cli package, and this package declares none of them. What it adds is only what that host lacks: it loads no hooks, so (1) a static floor gate, ~/.gemini/policies/overlord-god.toml (the Gemini policy engine, user tier: denies rm -rf of the root or home folder and raw disk writes), and (2) a short managed rules block that tells the agent to call god_plan itself when no routed card arrived. JetBrains has its own mcp.json in the versioned IDE config folder: not placed here (README, Requests).",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "483acd1ac247fd645046585f019b6b79b9014766343206062a5dc909edecf389",
+          "size": 19151,
+          "targets": [
+            "gemini"
+          ],
+          "permissions": {
+            "files": [
+              "{config_dir}/policies/overlord-god.toml"
+            ]
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:47:02.691949Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/gemini-code-assist/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "3LfeQmKPkVIYQBH/7tS5F0Nyr3f5vvfQD426hRE9BVI+AfpRbGF7WKQDhsssdQdOTkrJXrUsPP6vBiF5UNNBBA=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "5fcae274dc7b5d3853c58f17b6196543790490c004121495d4bf9d632f626b43",
@@ -1653,8 +2145,34 @@
       "name": "Overlord God for Goose",
       "publisher": "overlord",
       "description": "First-party goose package (the goose CLI and the goose desktop app: both load the same plugins from ~/.agents/plugins). native/goose is one Open Plugins tree (plugin.json, hooks/hooks.json, one POSIX launcher): seven hooks run `overlord-god hook rt goose --phase ...` through scripts/og-goose, which prints only what goose reads (empty stdout, or a block decision for PreToolUse and Stop) and never fails the host. The tree is placed as plain files, so it needs no goose command and no first-party driver. The base skill, the MCP floor (config.yaml `extensions:`) and the rules block are written by the built-in installer (`plugins install --harness goose`), so this package declares none of them: a skill in the plugin would show twice (`overlord-god:overlord-god-mode` next to the shared one) and a second rules fragment would double the block. The usage parser reads goose's own sessions.db (usage_ledger, one row per model request).",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "29d185e9e3d6e6267b13e8b1be4575030cbca1d5267a53d6716e9e5f5101641a",
+          "size": 47471,
+          "targets": [
+            "goose"
+          ],
+          "permissions": {
+            "files": [
+              "{home}/.agents/plugins/overlord-god/**"
+            ],
+            "usage": [
+              "~/.local/share/goose/sessions/**",
+              "~/AppData/Roaming/Block/goose/data/sessions/**"
+            ]
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:47:03.300495Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/goose/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "LS9HKUpQ1lcHNgbZLfiWeDnNvFIJ0CEl5y0c1WvGx+OpElWvryPXfM50kvOHhkmmHDgTXNJYgsldHDBpFl+JBw=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "dff7b1fdde810302fe17c2f98f4ea739b60def8df425983fd1c2316ffdacd078",
@@ -1740,8 +2258,30 @@
       "name": "Grok Build routed card",
       "publisher": "Overlord God",
       "description": "Delivers the routed one-line card to Grok Build on the first tool result of each prompt, because grok discards what SessionStart and UserPromptSubmit hooks say to the model.",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "e322f4c4752374e78bad2a3ed151a38de4541c6bca041d1caa02b86a35328b4b",
+          "size": 26315,
+          "targets": [
+            "grok"
+          ],
+          "permissions": {
+            "exec": [
+              "node"
+            ]
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:47:04.040688Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/grok-card/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "pT7kLSSQDJG7jqPUWOJSLqTT5Yi8HciihWEt+2Ut9+H6qT2l8nNYfKpGw9NzVSJlfdN+/AQAd7ZG4IxeZIMMCw=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "483559d1b56ec31bd730f803854c921afed96c56558baba080aa14d551d3f800",
@@ -1815,8 +2355,30 @@
       "name": "Overlord God for Grok Bot",
       "publisher": "overlord",
       "description": "Grok Bot keeps its MCP servers in the signed-in vendor account, and Overlord God never writes ~/.grokbot. This package is what a bot owner applies in the app by hand: the three Grok Bot skills (skills/, the single source of truth), the three MCP server entries of the team hub (mcp/servers.json, header names only, never a key), and the rules for every bot (rules/every-bot-rules.md). README.md has the click path. Installing it places a paste-ready copy of those files under the Overlord God state folder, nothing else.",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "87997f57e0f6f7ddf6fe17ed3194da1c375461e99f773d5303ee6b165e74a0b9",
+          "size": 13639,
+          "targets": [
+            "grokbot"
+          ],
+          "permissions": {
+            "files": [
+              "{god_dir}/bots/grokbot/**"
+            ]
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:47:04.666009Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/grokbot/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "r/xcHQJDlJPQaPtvLnSyLb1dCL8NYOpoKcwQZj1sk7ww7Ru3ECBpIFf7PAc7/ZV0ts88kjyA7HVGGHORmGvyDQ=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "c2703fc095a9f762a43c66618bf61986080fbd77a7f75716bb84275a1d4149bf",
@@ -1890,8 +2452,30 @@
       "name": "Overlord God for Hermes",
       "publisher": "overlord",
       "description": "First-party Hermes package. native/hermes is the installed layout of the Overlord God Hermes plugin (__init__.py, plugin.yaml, the dashboard and the base skill), the same files `plugins install --harness hermes` writes. The core's hermes-py driver copies it to the Hermes plugins folder (~/.hermes/plugins/overlord-god; on Windows $HERMES_HOME or %LOCALAPPDATA%\\hermes) and then runs the built-in installer's host steps (rules.md, the MCP floor in config.yaml, the legacy shim retire, plugins.enabled written directly). Where the built-in plugin is installed the store refuses it, so every hook runs once.",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "71611cba85cfd1f2f623351bdb560046dbf07be3d00a380e6a177880f043b4b3",
+          "size": 57365,
+          "targets": [
+            "hermes"
+          ],
+          "permissions": {
+            "native_plugins": [
+              "hermes"
+            ]
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:47:05.31291Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/hermes/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "3b4GGTe/fUHGo0piC61QZVLxD016QXcyKXJ5DbZyqDA34NluDgiC6Fz9etrblrCXcikMpTSV5u3IV2Y0yLB6AQ=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "365f746c58cf90c26cc7d7dc59175fa6c0300f478eb85f13e246456bcce2f43e",
@@ -1965,8 +2549,35 @@
       "name": "Overlord God editor extension (VS Code family)",
       "publisher": "overlord",
       "description": "First-party package of the Overlord God editor extension (plugins/ide/og-ide, extension id overlord.overlord-god): a status bar item and a panel with the Usage, Agents, Tasks and Status tabs, read from the loopback hub, plus MCP registration through the editor API when the user turns it on. One VSIX for VS Code, VS Code Insiders, Cursor and Kiro, installed by the core's fixed host drivers (code / code-insiders / cursor / kiro --install-extension, verified with --list-extensions). ext/og-ide.vsix is built by scripts/build-og-ide.sh (not committed).",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "d87ddc518e7e68a07d8eaae915310e127c86557431b0f154ed8bb7af120e4922",
+          "size": 47568,
+          "targets": [
+            "vscode",
+            "cursor",
+            "kiro"
+          ],
+          "permissions": {
+            "extensions": [
+              "vscode",
+              "vscode-insiders",
+              "cursor",
+              "kiro"
+            ]
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:47:06.002729Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/ide-vscode/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "n+4oRfprOElZzcvPQ7S5nJdqF3PBZfyNVYr3/HNg8LTHsJoY1C8+66YOayhGhCUFwnfIfEKHCViFKct2eJorDw=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "e80911ba42551827a2751cbd137a4aea804934769dd571138c2c77adeab48bad",
@@ -2055,8 +2666,30 @@
       "name": "Overlord God for jcode",
       "publisher": "overlord",
       "description": "First-party jcode package (the Rust coding agent `jcode`). jcode keeps MCP servers in ~/.jcode/mcp.json and hooks as a [hooks] table of ~/.jcode/config.toml (a TOML shape with a gate, observers and env variables, not Claude's JSON). The package asks the built-in installer for the floor of the `jcode` harness row and declares no file of its own; until the registry carries the row and a jcode TOML hook kind (README, Requests) the floor step is skipped with a note and nothing is written. The vendor publishes no docs for these files: every fact is read from the source.",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "9d1f90cc7e732d0e9cd6ce70a028bfaf6467354b49132d291e581ade9c837aab",
+          "size": 12633,
+          "targets": [
+            "jcode"
+          ],
+          "permissions": {
+            "harness_floor": [
+              "jcode"
+            ]
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:47:06.770097Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/jcode/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "+83HIAWMoXxVEzlvszUmnK3UUX9DWl9xkbY3d066BimRcyQZNoBHfN3o2epf0/ymeH35CxP9LFapIsHBHFDPCw=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "78e8dafe8642811784bdd469eb97aa4402c31263671d78b3a146e86062fb5d81",
@@ -2130,8 +2763,30 @@
       "name": "Overlord God for Junie",
       "publisher": "overlord",
       "description": "First-party Junie CLI package (Early Access hooks, Junie CLI 26.11.2). One Junie extension (native/junie) that carries the MCP floor, six lifecycle hooks (SessionStart, UserPromptSubmit, PreToolUse, PostToolUse, Stop, SessionEnd, each `overlord-god hook rt junie --phase \u003cp\u003e`), the floor contract as a guideline, the base skill and the /og command, behind a local marketplace (native/.junie-extension/marketplace.json). It never registers PermissionRequest (a hook that exits 0 there auto-approves the dialog) and never uses blockOnError. Usage comes from Junie's own per-session summary.json through the ledger row in spec/ (no declarative parser here, so nothing is counted twice). The Junie plugin inside JetBrains IDEs shares ~/.junie/mcp/mcp.json but is not driven here (README, GUI check).",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "033bd967dee1f339323493f1c7c7fb9887a47810ba6f5ba9f4def074e08f17b4",
+          "size": 60223,
+          "targets": [
+            "junie"
+          ],
+          "permissions": {
+            "native_plugins": [
+              "junie"
+            ]
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:47:07.450055Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/junie/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "dXfKm0RuQLPfre4xCx3Ph1m+ILJxNHWScs65K3r5+RrhERWwzFo9ybRCHuwn/FG0PHPE3KjPMaCAOfUDv8yVAw=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "de2f5e29cddf51a2fa27caba348ee7743d021f0286e3f4b24063ef8523e738ad",
@@ -2205,8 +2860,31 @@
       "name": "Overlord God for Kilo Code",
       "publisher": "overlord",
       "description": "Kilo Code CLI plugin (Kilo 7.x, an OpenCode fork). Places the shared Overlord God engine (the same plugin.js as the OpenCode plugin, host id `kilo`) in the Kilo config home, and a one-file entry in its auto-loaded plugin/ folder: hub tools (god_*, og), the routed card, the write and shell gate, the output trimmer and the session capsule. Everything fails open: a missing binary or hub lets the tool run.",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "50a14bba3399dc6d595a4ecec9ac18fc2512c18efe4aa2044ec54d250cd1e940",
+          "size": 49529,
+          "targets": [
+            "kilo"
+          ],
+          "permissions": {
+            "files": [
+              "{config_dir}/plugin/overlord-god.js",
+              "{config_dir}/overlord-god/plugin.js"
+            ]
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:47:08.207394Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/kilo/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "SR91IR+R/X/WCQdRglw4hiZi3GUt5e2tAnSP53nhZ7nRU20cG2sK6yWauHOeV2YFhM/OQxsOxgYCnXlm+0fuCg=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "283f870983ee11cdefdee1ab29ea07147173ec4850a38b8e8fdc04fb3300117a",
@@ -2283,8 +2961,30 @@
       "name": "Overlord God for Kiro",
       "publisher": "overlord",
       "description": "First-party Kiro package (Kiro IDE and Kiro CLI, one harness and one file layout under ~/.kiro or $KIRO_HOME). The native tree (native/kiro) carries the standalone hooks file hooks/overlord-god.json (hooks file version v1, seven triggers, each runs `overlord-god hook rt kiro --phase \u003cp\u003e`), the four role agents (overlord-explorer, overlord-planner, overlord-executioner, overlord-implementer) and the base skill overlord-god-mode. The rules fragment becomes the steering file ~/.kiro/steering/overlord-god.md. The MCP floor (~/.kiro/settings/mcp.json) is written by the core installer, not by this package. No usage parser: Kiro bills in account-side credits and a local token record was not found (usage/README.md).",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "e53d45b20db29ab843745513d1284d87c518e43f988ab946580a15d7f00c3267",
+          "size": 58095,
+          "targets": [
+            "kiro"
+          ],
+          "permissions": {
+            "native_plugins": [
+              "kiro"
+            ]
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:47:08.907187Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/kiro/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "gtq49ItQT1TEtnHf6eakwPUxbtgzaqIXBEcS/wcJ4KUnrplOuwqcAKSK9tlVpknTO+F2vDnCDXn5YKMaqolOCg=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "a3ff1d752765b7bfa5f185a353f7f59f1ef5ffcd85e2903d71a169c0bcdd76bf",
@@ -2358,8 +3058,30 @@
       "name": "Overlord God for MiMo Code",
       "publisher": "overlord",
       "description": "First-party MiMo Code package (Xiaomi's `mimo` coding agent, an OpenCode fork configured by ~/.config/mimocode/mimocode.jsonc). MiMo Code keeps MCP servers in the `mcp` map of that JSONC file in the OpenCode entry shape (type local/remote, command as an array, environment) and reads ~/.config/mimocode/AGENTS.md as its global rules, so the package asks the built-in installer for the floor of the `mimo-code` harness row and declares no file of its own. Until the registry carries the row and an OpenCode-shape JSONC writer for it (README, Requests) the floor step is skipped with a note and nothing is written.",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "eff98592d9cc2e933ba668d1939aeb605b39b99669ed949a2c8c2d62a27d865a",
+          "size": 11894,
+          "targets": [
+            "mimo-code"
+          ],
+          "permissions": {
+            "harness_floor": [
+              "mimo-code"
+            ]
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:47:09.602591Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/mimo-code/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "U2o2yZGUM/gSkIrqx8AY+Jp7mOkbeseAHT/Cq41Guy+03vqyObfxk3kyrXbx/4Fo9mVeD45PMYdStlR/yZAKDg=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "27d4be54d55d77589d207f22826f9655c04585dde51bbd8bc3d2c218a5a96f16",
@@ -2433,8 +3155,30 @@
       "name": "Overlord God for Muse Code",
       "publisher": "overlord",
       "description": "First-party Muse Code package (Meta's `muse` terminal agent). Muse keeps user settings, MCP servers (`mcp_servers`) and user hooks in ~/.config/muse/settings.json, a file that must carry `schema_version: 1` (a settings file without it makes every command fail) and whose servers default to `mode: required` (a dead server aborts the run). The generic JSON writer would create exactly such a file, so the package asks the built-in installer for the floor of the `muse` harness row and declares no file of its own; until the registry carries a Muse-aware row (README, Requests) the floor step is skipped with a note and nothing is written.",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "fb64683598a92850a7e7f6adce2fc646a24d63cd2f500e41384d1c0478e18822",
+          "size": 12583,
+          "targets": [
+            "muse"
+          ],
+          "permissions": {
+            "harness_floor": [
+              "muse"
+            ]
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:47:10.260475Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/muse/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "gM81VumsB3jNoEZqQwvr5fyNLHyA2d23g+/D4zk526B7GjG7CHgz/TyCu0KmmCvfgOOzHN9EetLrn5sNRUSoBA=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "b7247fa7382233d3b63e5dae149b5d7442278f89cf650e1c1e587cefc4a8fd83",
@@ -2508,8 +3252,31 @@
       "name": "Overlord God for Oh My Pi",
       "publisher": "Overlord God",
       "description": "Gate and post-tool bridge for Oh My Pi (omp 18.x). Places two TypeScript hook factories in omp's own hooks/pre and hooks/post folders (default ~/.omp/agent): the pre file blocks a tool call that the Overlord God gate denies, the post file reports each finished call and passes on any context line. Both call `overlord-god hook rt omp` and fail open: a missing binary or a timeout lets the tool run.",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "8b60ff7fb1b62ab8859d86ff8f8adc98472e8fcd0f6912392de1e4016acb7ca3",
+          "size": 35239,
+          "targets": [
+            "omp"
+          ],
+          "permissions": {
+            "files": [
+              "{config_dir}/hooks/pre/overlord-god.ts",
+              "{config_dir}/hooks/post/overlord-god.ts"
+            ]
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:47:10.893564Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/omp/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "K3qkb/m/Cc/M0sIuPnCKAZ93MschNanDObRQObK4HqK/Hyy6MZrO1F3ETP2MtWVqwTNA/eV2JwyeDPNHzut8Cg=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "f37be713da6f1e43eb2ec4720a74a89b16e89ef06aaa30e7af12b6c8bdc3c7cf",
@@ -2586,8 +3353,30 @@
       "name": "Overlord God for OpenBot",
       "publisher": "overlord",
       "description": "OpenBot (CopilotKit, self-hosted) keeps its MCP servers and skills in its own database, and Overlord God never writes to it. This package is what an OpenBot admin applies by hand or through the OpenBot API: the overlord-god-mode skill (skills/, the single source of truth, added through the OpenBot skills API), the three MCP server requests of the team hub (mcp/servers.json, never a key), and the rules for every bot (rules/every-bot-rules.md). README.md has the steps. Installing it places a paste-ready copy of those files under the Overlord God state folder, nothing else.",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "298df88b1b2d65653b88ad95e93cb12047eeec5e14556bfcc08b948e462cacd1",
+          "size": 10357,
+          "targets": [
+            "openbot"
+          ],
+          "permissions": {
+            "files": [
+              "{god_dir}/bots/openbot/**"
+            ]
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:47:11.559153Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/openbot/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "W25mo9aC96YrOyc3bIo5dMe+J6Ixx6saIl9twfNuRdsrcKL08qPT/VMkjN5JQBrHiaqUpAUtrw1uC056EThyCQ=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "cccdf35c3eb0d127d0acd088fcb73ac8fc1417f4f70677488f7d48a8b80759c7",
@@ -2661,8 +3450,30 @@
       "name": "Overlord God for OpenClaw",
       "publisher": "overlord",
       "description": "First-party OpenClaw package (the self-hosted OpenClaw gateway, `openclaw`; not the OpenMausBot fork, which has its own row). OpenClaw keeps MCP servers in `mcp.servers` of a JSON5 ~/.openclaw/openclaw.json and has a host verb to edit them (`openclaw mcp set|unset|list`), and the agent reads AGENTS.md from its workspace (~/.openclaw/workspace by default). The package asks the built-in installer for the floor of the `openclaw` harness row and declares no file of its own; until the registry carries the row and an installer kind that drives the host verb (README, Requests) the floor step is skipped with a note. The README holds the proof on openclaw 2026.11.5 in a scratch HOME.",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "aa2bb4ed7f28f6b60933698be969b5f28f17688b07c0e91d6bf02535e3a50870",
+          "size": 16202,
+          "targets": [
+            "openclaw"
+          ],
+          "permissions": {
+            "harness_floor": [
+              "openclaw"
+            ]
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:47:12.082424Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/openclaw/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "TIZN6AbE+3AB0t6m/ATzoLgctpOQqaoFMafJLPRi8ml2Bk+LLonmx7eC4latKaiO6JpopHRUV2WJ9QpB1zLdAw=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "2cfd199312a989642a0ff80d0b9b7574237db090431285d503ee2441dc90d3a7",
@@ -2736,8 +3547,30 @@
       "name": "Overlord God for OpenCode",
       "publisher": "overlord",
       "description": "First-party OpenCode package. native/opencode is the Overlord God OpenCode plugin (plugin.js for V1, index.js for V2, the TUI slots in tui.tsx), the same files `plugins install --harness opencode` copies. The core's opencode-js driver copies it to ~/.config/opencode/plugins/overlord-god and then runs the built-in installer's host steps (the V1 plugin entry or the V2 retire, one hub MCP entry, the /og command, the implementer agent, tui.json and the MCP floor). Where the built-in plugin is installed the store refuses it, so every hook runs once.",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "a975099146f2fd5282bc3f2892bdaab01c1ad462acc750bccde4e99a19fbe0bb",
+          "size": 42873,
+          "targets": [
+            "opencode"
+          ],
+          "permissions": {
+            "native_plugins": [
+              "opencode"
+            ]
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:47:12.663282Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/opencode/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "RB7ffCqnZGsK2rR1PeTocNOXb02aeHStBXCSW4ufobocTYhd+t7tpyq1Kb0Qye78EXlhtHzy7Msn56pdZp6FBw=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "4970743ed4eb77b47643e7aecd778eaaf390b4ba6d361fa8b2af713663ccd900",
@@ -2811,8 +3644,30 @@
       "name": "Overlord God for OpenMausBot",
       "publisher": "overlord",
       "description": "OpenMausBot (OMB) has no code plugins, and Overlord God never writes its config.json (the running app owns it). This package is what a bot owner applies in OMB by hand: the overlord-god-mode skill (the one source of truth, skills/overlord-god-mode/SKILL.md), the three MCP server entries of the team hub (mcp/servers.json, header names only, never a key), and the rules for every bot (rules/every-bot-rules.md). README.md has the click path. Installing it places a paste-ready copy of those files under the Overlord God state folder, nothing else.",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "2a01995d427dc54634dbc32f2547b235668fe319577340e80f5e7f9ec0041fa6",
+          "size": 21225,
+          "targets": [
+            "openmausbot"
+          ],
+          "permissions": {
+            "files": [
+              "{god_dir}/bots/openmausbot/**"
+            ]
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:47:13.290472Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/openmausbot/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "fD/RvRP2mTEG55GI0a/cJvQLUvgrsX7eJZfLFmzbckDOnzO3Xd1jCBBsvtWPIud7Rh6/kX9eEo33W8NoEi8FBA=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "38137766c6713afb3a6f8db46e7cb2ceb58a871edd8e22b5a330f9003a536713",
@@ -2886,8 +3741,30 @@
       "name": "Overlord God for Pi",
       "publisher": "overlord",
       "description": "Pi extension (TypeScript, loaded in process by pi 1.7.0), with the native OG menu (/og command, status slot, stats widget, og_menu_run tool, ctrl+alt+o shortcut; the menu data file is written beside it by the install). Bridges tool_call, tool_result, before_agent_start, session_before_compact, agent_settled and session_shutdown to `overlord-god hook rt pi --phase ...`: the write and shell gate, the routed card and the capsule. Placed in the auto-discovered extensions folder of the Pi config home.",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "045e28baebd1ac8c99d6fe0b6c40c67e7fb9dea12126381581e9ebb61262ea4e",
+          "size": 38408,
+          "targets": [
+            "pi"
+          ],
+          "permissions": {
+            "files": [
+              "{config_dir}/extensions/overlord-god.ts"
+            ]
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:47:13.891805Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/pi/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "7q1KvROxIrlIVfazsTl++PE7f1G7Khbd206ogjZtduUUSVxg5tsSpkmke1FXPDQtshF/TegFj4Rz6HldsX6FDw=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "bed874f5af50fe360361fe91ba1a77c213bdf1216a759236b49deadaa5c7004e",
@@ -2961,8 +3838,37 @@
       "name": "Overlord God for Qoder",
       "publisher": "overlord",
       "description": "First-party Qoder package. Qoder CLI, the Qoder desktop app, the Qoder IDE and its JetBrains plugin share one `~/.qoder` home, so the floor goes through the built-in installer into the files every surface reads: the tool gate, routed card and lifecycle hooks (`overlord-god hook rt qoder`, Claude-shaped JSON) and the MCP floor in `~/.qoder/settings.json`, the floor contract in `~/.qoder/AGENTS.md`, the base skill in `~/.qoder/skills`. This package adds the four role subagents (explorer, planner, executioner, implementer; `~/.qoder/agents`), the /og command (`~/.qoder/commands`) and a rules fragment. The Qoder-native plugin route (`qodercli plugins install`) is not used: the manifest allows one load route per harness and the IDE is only documented to read settings.json (README, test/fixtures/native-alt holds the tree that was proven against the real CLI). Qoder keeps no usage file the ledger can read, so no usage parser is declared (usage/README.md).",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "978ba9ea8ebfad4997a38c3ef2f9505a43cb8024f56ac59589af91eeabc23175",
+          "size": 41720,
+          "targets": [
+            "qoder"
+          ],
+          "permissions": {
+            "files": [
+              "{config_dir}/agents/explorer.md",
+              "{config_dir}/agents/planner.md",
+              "{config_dir}/agents/executioner.md",
+              "{config_dir}/agents/implementer.md",
+              "{config_dir}/commands/og.md"
+            ],
+            "harness_floor": [
+              "qoder"
+            ]
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:47:14.628348Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/qoder/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "oMVxWcO/B6SOms9ZpygB8DDAY3KFOV9enlEl20daR1l4luChyYIagMfLqCOdBSvaMg1/iOdxMUntl+AGkxBlDg=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "03463a5908a60e09c707eeb20a7674003016667d8d171532ac4941e5dadbf2cb",
@@ -3051,8 +3957,33 @@
       "name": "Overlord God for Roo Code",
       "publisher": "overlord",
       "description": "Roo Code (VS Code extension rooveterinaryinc.roo-cline 3.54). Roo has no hook surface, so this package carries only what the built-in floor installer does not place: the /og slash command in the global commands folder (~/.roo/commands) and the usage parser over the per-task history_item.json files Roo writes in its VS Code globalStorage. The MCP floor (mcp_settings.json), the rules file (~/.roo/rules/overlord-god.md) and the base skill (~/.agents/skills, which Roo reads) come from `overlord-god plugins install --harness roo`, never from here.",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "e2ccce84a54fef852000c548f9ee05c070806ae7a646eb424868e9a110d3c9a4",
+          "size": 26728,
+          "targets": [
+            "roo"
+          ],
+          "permissions": {
+            "files": [
+              "{config_dir}/commands/og.md"
+            ],
+            "usage": [
+              "~/Library/Application Support/Code/User/globalStorage/rooveterinaryinc.roo-cline/tasks/**"
+            ]
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:47:15.324078Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/roo/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "dA6RY/MK/K08hPxc1ufNdqLfu31Rhgv5h5BahFndRhicb5U8Q0Qr5F2HFKDdhvog3vdjHjOhzcIUi0w5W2LXDg=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "218739ed7d81f825b4c1a67c89e7a16dfa4f13849871313eebfacfe9acf64281",
@@ -3135,8 +4066,30 @@
       "name": "Overlord God for Rovo Dev CLI",
       "publisher": "overlord",
       "description": "First-party Rovo Dev CLI package (Atlassian `acli rovodev`; Rovo Dev in the IDE and Bitbucket Pipelines are other surfaces and are not covered). Rovo Dev has no documented hook surface, so the package asks the built-in Go installer for the floor of the `rovo` harness row (the engram, obsidian-overlord and overlord-god MCP servers in ~/.rovodev/mcp.json and the managed rules block in the user memory file ~/.rovodev/AGENTS.md) and declares no file of its own. Until the registry carries the row (README, Requests) the floor step is skipped with a note and nothing is written.",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "045e50ddd5cb1b0b459558f2425f778bd68af00a0f156c542a42cb77ba11b77a",
+          "size": 19794,
+          "targets": [
+            "rovo"
+          ],
+          "permissions": {
+            "harness_floor": [
+              "rovo"
+            ]
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:47:15.831669Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/rovo/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "3ytpClTtYmMz08imzWr2CkkShNGc4bcH1crSmxHiOtP6sOZV1m0jnG3GLUWLkP4t/8fG87DyixkELiItpOV/BA=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "6c6173525e78273a6dabdef25a7ca756dcf3f22506891fe872b9ea811b7b385f",
@@ -3210,8 +4163,33 @@
       "name": "Overlord God for Trae",
       "publisher": "overlord",
       "description": "First-party Trae package (the Trae IDE; traecli is unverified). The floor goes through the built-in installer: the tool gate, routed card and lifecycle hooks (`overlord-god hook rt trae`, Claude-shaped JSON) in `~/.trae/hooks.json`, the MCP floor in the Trae user `mcp.json` (`mcpServers`), the floor contract as a global rule `~/.trae/user_rules/overlord-god.md` and the base skill in `~/.trae/skills`. This package adds the /og command (`~/.trae/commands`) and a rules fragment. No subagent file: the documented user path (`~/.trae-cn/agents`) is the China product's and the feature sits behind a Beta switch (README). Trae keeps no usage file the ledger can read, so no usage parser is declared (usage/README.md).",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "82622cb7251594f593a931e80d31c270cf7ee853c127b909bdd337d0e50a2d8b",
+          "size": 30484,
+          "targets": [
+            "trae"
+          ],
+          "permissions": {
+            "files": [
+              "{config_dir}/commands/og.md"
+            ],
+            "harness_floor": [
+              "trae"
+            ]
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:47:16.45767Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/trae/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "mBEVo5cIo9XVHfzoATL/RYN4GbbWb6FuJBUh9Au5jOYvgc9JpFgdJCr2/JfcZ9/efzVDbTS29B2kaqglcvC4Cg=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "0a690fee1bf0bd0506fce908c6d436d78baca53b9a946707e5a013f8c1b634a0",
@@ -3294,8 +4272,30 @@
       "name": "Overlord God for Warp",
       "publisher": "overlord",
       "description": "First-party Warp package (the Warp terminal's agent mode, the Warp Agent CLI `warp`, and the app that hosts both). Warp has no hook surface for its own agent and no plugin API, so there is nothing of ours to place: the package asks the built-in Go installer for the floor of the `warp` harness row (the engram, obsidian-overlord and overlord-god MCP servers in the global file-based MCP file ~/.warp/.mcp.json, and the managed rules block in ~/.agents/AGENTS.md, the global rules file of the Warp Agent CLI) and declares no skill, no rules fragment and no file of its own: Warp scans ~/.agents/skills, where the built-in installer already writes the base skill, so a second copy would list the skill twice. Until the registry carries the `warp` row (README, Requests) the floor step is skipped with a note and nothing is written. The README holds the by-hand route (paste the MCP JSON in Settings \u003e Agents \u003e MCP servers, the rules text, the optional execution profile) for a machine without it.",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "b35bed19c120fb19b962848bbdc028ee6704b5935f3288b7aca385a32bfadefd",
+          "size": 26753,
+          "targets": [
+            "warp"
+          ],
+          "permissions": {
+            "harness_floor": [
+              "warp"
+            ]
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:47:17.086289Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/warp/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "pAPXxxrR+gzoepv8jUXjlcL8dgU9TuTIidWeCcTkOCyB+cGmOQFd4bXqB1wd1dwXUx4U1elf3isX7wlKfLkBDg=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "43771edbe7cb3c160b0f18a332ace31a2adf37d187c55fba5748fe9cd9049443",
@@ -3369,8 +4369,28 @@
       "name": "Overlord God for Xcode",
       "publisher": "overlord",
       "description": "Package for Xcode 26.3+ Intelligence (macOS only). It adds one catalog row, `xcode`: Xcode's own MCP server through Apple's stdio bridge (`/usr/bin/xcrun mcpbridge`), so every Overlord God harness reaches Xcode's build, test, preview and project tools through god_call. The row is darwin-only: on Linux and Windows it is never started and the check and smoke commands skip it with \"not on this OS\". The package places no file in Xcode's own folders and asks for no floor: the coding assistant's embedded Claude Agent, Codex and Gemini read config homes under ~/Library/Developer/Xcode/CodingAssistant that Xcode rewrites and reconciles itself, and what Xcode imports from ~/.claude is a GUI check, so the registry rows for them are Requests in the README, not part of this package. Because it uses no first-party kind it installs from any build today.",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "c7ee6e53727b4e0edb99b85c161332ad28a89e7bb8323a31874b82eb36699f57",
+          "size": 17875,
+          "targets": [
+            "*"
+          ],
+          "permissions": {
+            "mcp": true
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:47:17.661759Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/xcode/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "l89U40a/B3mt9uyMAB0pYxOjXba5GwbLffxMP3ILBurNKPWvoAx7tamGfz6zCatj7iitDwlYeRl7gBcWXaQLBQ=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "19a9d90982fc3c196572457c4eca22a9321f78f7ebcedfb60128f149706693c0",
@@ -3438,8 +4458,30 @@
       "name": "Overlord God for Zed",
       "publisher": "overlord",
       "description": "First-party Zed package (agent panel, external agents over ACP). Zed has no hook API, so there is nothing to gate or rewrite here. The MCP floor (settings key `context_servers`), the rules block (`~/.config/zed/AGENTS.md`) and the base skill (`~/.agents/skills`, the one root Zed reads) are written by the built-in installer (`plugins install --harness zed`), so this package declares none of them (a second copy would double the skill, the AGENTS.md block and the MCP server). What it carries is the one thing the installer cannot write: the source of an optional Zed dev extension (`overlord-god`, context server `overlord-god-hub`, command `overlord-god-stdio --harness zed`) placed in `{config_dir}/overlord-god/zed-extension`. Zed no longer accepts new MCP server extensions in its registry, so the only install is the manual step `zed: install dev extension` on that folder, and it is an alternative to the settings entry, not an addition to it.",
-      "latest": "1.1.1",
+      "latest": "1.1.4",
       "versions": [
+        {
+          "version": "1.1.4",
+          "sha256": "b38a907cfc213f14c99003c4282185630b1d223c26bf3538450ab70d55f82609",
+          "size": 35224,
+          "targets": [
+            "zed"
+          ],
+          "permissions": {
+            "files": [
+              "{config_dir}/overlord-god/zed-extension/**"
+            ]
+          },
+          "min_og": "1.1.4",
+          "changelog": "Overlord God 1.1.4",
+          "published_at": "2026-12-04T07:47:18.27611Z",
+          "published_by": "maintainer",
+          "path": "pkg/overlord/zed/1.1.4.ogp",
+          "signature": {
+            "key_id": "5cbb30b0464c8cbd",
+            "sig": "0gJm8nxA48goMIjmWDQJEfMm57eW3e33fALwKAnAYPdDs3m2/Trb3cWs3gnKfp6AM1A6LVwLsh58v9UC5yU+Ag=="
+          }
+        },
         {
           "version": "1.1.1",
           "sha256": "0dea5656083ccaa3690e9cb6963f3143841d7ec3f038df06c2428fbbebe54bf2",
